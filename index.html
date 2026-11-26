@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nashira Lab · Strumenti gratuiti di Nashira Studio</title>
+<meta name="description" content="Nashira Lab: le web app gratuite di Nashira Studio. Strumenti semplici, che funzionano dal telefono, senza registrazione.">
+<meta property="og:title" content="Nashira Lab">
+<meta property="og:description" content="Le web app gratuite di Nashira Studio, pronte da usare dal telefono.">
+<meta name="theme-color" content="#2A2540">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A2540'/%3E%3Cpath d='M30 10 L34 26 L50 30 L34 34 L30 50 L26 34 L10 30 L26 26Z' fill='%23E3B341'/%3E%3Ccircle cx='48' cy='14' r='4' fill='%235BB5A6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --carta:#F7F4EE; --notte:#2A2540; --notte-2:#3A3358; --stella:#E3B341;
+    --aurora:#5BB5A6; --filo:#E4DED3; --testo:#2A2540; --tenue:#6B6680;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--carta);color:var(--testo);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  header{background:var(--notte);color:#fff;padding:44px 20px 64px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto -10% -40px -10%;height:80px;background:var(--carta);border-radius:50% 50% 0 0/100% 100% 0 0}
+  .wrap{max-width:1000px;margin:0 auto}
+  .marchio{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .marchio svg{width:42px;height:42px;flex:none}
+  .marchio span{font:600 15px Sora,sans-serif;letter-spacing:.04em;opacity:.85}
+  h1{font:700 clamp(32px,7vw,52px)/1.08 Sora,sans-serif;margin:0 0 12px}
+  h1 em{font-style:normal;color:var(--stella)}
+  .intro{max-width:560px;margin:0;font-size:17px;color:#D9D5E6}
+  main{padding:8px 20px 56px}
+  .barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}
+  .cerca{flex:1 1 260px;position:relative}
+  .cerca input{width:100%;padding:13px 16px 13px 44px;border:1.5px solid var(--filo);border-radius:14px;background:#fff;font:inherit;color:var(--testo)}
+  .cerca input:focus{outline:none;border-color:var(--stella);box-shadow:0 0 0 3px rgba(227,179,65,.25)}
+  .cerca svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--tenue)}
+  .filtri{display:flex;flex-wrap:wrap;gap:8px}
+  .filtri button{border:1.5px solid var(--filo);background:#fff;color:var(--testo);border-radius:999px;padding:8px 15px;font:500 14px Inter,sans-serif;cursor:pointer}
+  .filtri button.attivo{background:var(--notte);border-color:var(--notte);color:#fff}
+  .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .scheda{background:#fff;border:1px solid var(--filo);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+  .scheda:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(42,37,64,.10)}
+  .testa{display:flex;align-items:center;gap:14px}
+  .icona{width:52px;height:52px;border-radius:14px;background:var(--notte);display:grid;place-items:center;font-size:26px;flex:none}
+  .scheda h2{font:600 19px/1.25 Sora,sans-serif;margin:0}
+  .cat{display:inline-block;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--aurora)}
+  .scheda p{margin:0;color:var(--tenue);font-size:15px;flex:1}
+  .apri{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;padding:12px 18px;border-radius:12px;background:var(--stella);color:var(--notte);font:600 15px Inter,sans-serif;text-decoration:none}
+  .apri:hover{filter:brightness(1.05)}
+  .vuoto{display:none;text-align:center;color:var(--tenue);padding:40px 0}
+  .nota{margin:34px 0 0;padding:18px 20px;border-radius:16px;background:#EFEAF8;color:var(--notte);font-size:14.5px}
+  footer{text-align:center;color:var(--tenue);font-size:13px;padding:0 20px 34px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="marchio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3A3358"/><path d="M30 10 L34 26 L50 30 L34 34 L30 50 L26 34 L10 30 L26 26Z" fill="#E3B341"/><circle cx="48" cy="14" r="4" fill="#5BB5A6"/></svg>
+      <span>NASHIRA STUDIO</span>
+    </div>
+    <h1>Nashira <em>Lab</em></h1>
+    <p class="intro">Strumenti gratuiti, semplici e pronti da usare dal telefono. Niente registrazione: apri e parti.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="barra">
+    <label class="cerca">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="cerca" type="search" placeholder="Cerca uno strumento" aria-label="Cerca uno strumento">
+    </label>
+    <div class="filtri" id="filtri"></div>
+  </div>
+  <div class="griglia" id="griglia"></div>
+  <p class="vuoto" id="vuoto">Nessuno strumento trovato.</p>
+  <p class="nota">Gli strumenti sono di supporto e non sostituiscono il parere di un professionista. Controlla sempre i risultati prima di usarli.</p>
+</main>
+
+<footer>© 2026 Marco Perini · Nashira Studio</footer>
+
+<script>
+// ===== ELENCO STRUMENTI: per aggiungerne uno, copia una riga e cambia i campi =====
+const STRUMENTI = [
+  { titolo: "Pensione Chiara", categoria: "Calcolatori", icona: "🧮",
+    descrizione: "Calcola la pensione del comparto sicurezza-difesa, con TFS e importo netto in evidenza. Pensato per il telefono.",
+    link: "https://nashira-lab.github.io/pensione-chiara/" },
+  { titolo: "Bussola ATA", categoria: "Scuola", icona: "🧭",
+    descrizione: "Per i collaboratori scolastici: cosa spetta al profilo, lettere pronte e a chi rivolgersi. Con assistente integrato.",
+    link: "https://nashira-lab.github.io/bussola-ata/" },
+  { titolo: "Bussola ATTI", categoria: "Professionisti", icona: "📝",
+    descrizione: "Prepara richieste chiare all'intelligenza artificiale per redigere atti, tenendo i dati sul dispositivo.",
+    link: "https://nashira-lab.github.io/bussola-atti/" },
+  { titolo: "Atti-MO · Demo", categoria: "Professionisti", icona: "📋",
+    descrizione: "Versione dimostrativa: checklist, cronologia e riepilogo per raccogliere sul posto gli elementi di un intervento. Dati di fantasia.",
+    link: "https://nashira-lab.github.io/atti-mo-demo/" }
+];
+// ===== FINE ELENCO =====
+
+const griglia = document.getElementById('griglia');
+const cerca = document.getElementById('cerca');
+const filtri = document.getElementById('filtri');
+const vuoto = document.getElementById('vuoto');
+let categoriaAttiva = 'Tutti';
+
+function creaFiltri(){
+  const cat = ['Tutti', ...new Set(STRUMENTI.map(s => s.categoria))];
+  filtri.innerHTML = '';
+  cat.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    if (c === categoriaAttiva) b.className = 'attivo';
+    b.onclick = () => { categoriaAttiva = c; creaFiltri(); disegna(); };
+    filtri.appendChild(b);
+  });
+}
+
+function disegna(){
+  const q = cerca.value.trim().toLowerCase();
+  const lista = STRUMENTI.filter(s =>
+    (categoriaAttiva === 'Tutti' || s.categoria === categoriaAttiva) &&
+    (s.titolo + ' ' + s.descrizione + ' ' + s.categoria).toLowerCase().includes(q));
+  griglia.innerHTML = '';
+  lista.forEach(s => {
+    const d = document.createElement('article');
+    d.className = 'scheda';
+    d.innerHTML = '<div class="testa"><div class="icona"></div><div><span class="cat"></span><h2></h2></div></div><p></p><a class="apri" target="_blank" rel="noopener">Apri lo strumento</a>';
+    d.querySelector('.icona').textContent = s.icona;
+    d.querySelector('.cat').textContent = s.categoria;
+    d.querySelector('h2').textContent = s.titolo;
+    d.querySelector('p').textContent = s.descrizione;
+    d.querySelector('a').href = s.link;
+    griglia.appendChild(d);
+  });
+  vuoto.style.display = lista.length ? 'none' : 'block';
+}
+
+cerca.addEventListener('input', disegna);
+creaFiltri();
+disegna();
+</script>
+</body>
+</html>
