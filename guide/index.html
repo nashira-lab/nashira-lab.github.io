@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide IA gratuite · Nashira Studio</title>
+<meta name="description" content="Guide e Skill gratuite per Gemini di Marco Perini (Nashira Studio): truffe, burocrazia, reclami, salute, scuola, sviluppo software e lavoro d'ufficio. PDF per computer e smartphone.">
+<meta name="author" content="Marco Perini">
+<meta name="theme-color" content="#2A2540">
+<link rel="canonical" href="https://nashira-lab.github.io/guide/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Guide IA gratuite · Nashira Studio">
+<meta property="og:description" content="Guide e Skill gratuite per Gemini, con edizione per smartphone.">
+<meta property="og:url" content="https://nashira-lab.github.io/guide/">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A2540'/%3E%3Cpath d='M30 10 L34 26 L50 30 L34 34 L30 50 L26 34 L10 30 L26 26Z' fill='%23E3B341'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<!-- Edizione GUIDE-WEB-1.0-MP-2611 · 28/11/2026 · pagina autonoma su GitHub Pages (prima era un blocco incorporato in Google Sites).
+     Novità: scorrimento normale su ogni dispositivo; statistiche Google Analytics solo dopo il consenso. -->
+<style>
+:root {
+  --night:#2A2540; --night-2:#363052; --gold:#E3B341; --gold-dk:#B98A1E; --light:#F1EEE6; --paper:#F7F4EE;
+  --navy:#0D2547; --navy-2:#13315C; --navy-soft:#1B3B6B; --orange:#D9741F; --orange-dk:#B85F14;
+  --ink:#1C2331; --muted:#5B6472; --line:#E2E6EC; --white:#FFFFFF; --wash:#F5F7FA;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+body { margin:0; font-family:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif; color:var(--ink); background:#fff; line-height:1.6; overflow-wrap:break-word; }
+a { color:inherit; }
+p { margin:0; }
+h1,h2,h3 { line-height:1.3; }
+.skip { position:absolute; left:-9999px; top:8px; background:var(--gold); color:var(--night); padding:8px 14px; border-radius:6px; z-index:10; font-weight:700; }
+.skip:focus { left:8px; }
+:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+
+/* Testata Nashira */
+.top { position:sticky; top:0; z-index:5; background:var(--night); color:var(--light); padding-top:env(safe-area-inset-top); }
+.top-in { max-width:1080px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:12px; }
+.top-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--light); font-family:'Jost',sans-serif; font-size:18px; letter-spacing:.02em; }
+.top-brand b { font-weight:500; }
+.top-brand span { color:var(--gold); }
+.top-store { margin-left:auto; font-size:14px; font-weight:600; color:var(--gold); text-decoration:none; border:1px solid rgba(227,179,65,.45); padding:6px 12px; border-radius:999px; white-space:nowrap; }
+.top-store:hover { background:rgba(227,179,65,.12); }
+.hero { background:radial-gradient(1200px 400px at 50% -120px, var(--night-2), var(--night)); color:var(--light); text-align:center; padding:36px 20px 40px; }
+.hero svg { width:76px; height:76px; }
+.hero h1 { font-family:'Jost',sans-serif; font-weight:500; font-size:clamp(30px,6vw,44px); letter-spacing:.03em; margin:10px 0 2px; }
+.hero .sub { font-family:'Jost',sans-serif; letter-spacing:.32em; text-transform:uppercase; font-size:13px; color:var(--gold); }
+.hero .rule { width:48px; height:2px; background:var(--gold); margin:14px auto; border:0; }
+.hero p { color:#D8D3E6; max-width:52ch; margin:0 auto; font-size:16px; }
+.jump { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+.jump a { font-size:13.5px; text-decoration:none; color:var(--light); border:1px solid rgba(241,238,230,.25); border-radius:999px; padding:5px 12px; }
+.jump a:hover { border-color:var(--gold); color:var(--gold); }
+
+main { max-width:1080px; margin:0 auto; padding:28px 20px 40px; }
+.intro { display:flex; gap:22px; align-items:flex-start; margin:0 0 30px; }
+.intro .bar { flex:0 0 3px; align-self:stretch; background:var(--orange); border-radius:2px; }
+.intro h2 { font-size:22px; font-weight:800; margin:0 0 6px; color:var(--navy); }
+.intro p { font-size:16px; color:var(--muted); max-width:62ch; }
+.intro .sign { margin-top:10px; font-size:13.5px; }
+.intro .sign b { color:var(--navy); }
+.intro .sign a { color:var(--navy); text-underline-offset:2px; }
+
+.start { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%); border-radius:12px; padding:24px 26px; margin-bottom:30px; display:flex; flex-wrap:wrap; align-items:center; gap:18px; justify-content:space-between; border-bottom:3px solid var(--orange); }
+.start div { max-width:56ch; }
+.start h2 { color:#fff; font-size:21px; font-weight:800; margin:0 0 6px; }
+.start p { color:#C8D4E6; font-size:15px; }
+.start .btn { background:var(--orange); white-space:nowrap; }
+.start .btn:hover { background:var(--orange-dk); }
+.news { background:#FFF4EA; border:1px solid #F2D3B5; border-radius:10px; padding:14px 18px; margin:0 0 34px; font-size:15px; }
+.news b { color:var(--orange); }
+
+.sec { margin-bottom:38px; scroll-margin-top:70px; }
+.sec-h { display:flex; align-items:baseline; gap:12px; margin-bottom:4px; }
+.sec-h h2 { font-size:22px; font-weight:800; color:var(--navy); margin:0; }
+.sec-h span { flex:1; height:1px; background:var(--line); transform:translateY(-5px); }
+.sec-p { font-size:15px; color:var(--muted); margin-bottom:18px !important; max-width:62ch; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.grid--3 { grid-template-columns:repeat(auto-fit,minmax(max(240px,calc((100% - 33px)/3)),1fr)); }
+.grid--2 { grid-template-columns:repeat(auto-fit,minmax(max(240px,calc((100% - 17px)/2)),1fr)); }
+@media (max-width:1047px) { .grid--4 { grid-template-columns:repeat(auto-fit,minmax(max(240px,calc((100% - 17px)/2)),1fr)); } }
+@media (min-width:1048px) { .grid--4 { grid-template-columns:repeat(4,1fr); } }
+
+.card { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--navy); border-radius:10px; padding:18px 20px 20px; display:flex; flex-direction:column; transition:box-shadow .15s ease, transform .15s ease; }
+.card:hover { box-shadow:0 6px 20px rgba(13,37,71,.10); transform:translateY(-1px); }
+.card h3 { font-size:17px; font-weight:700; margin:0 0 8px; color:var(--navy); }
+.card p { font-size:14.5px; color:var(--muted); margin-bottom:16px; }
+.code { align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:.04em; color:var(--orange-dk); background:#FDF1E6; border-radius:4px; padding:2px 7px; margin-bottom:10px; }
+.card--wide { flex-direction:row; align-items:center; gap:24px; }
+.card--wide > div { flex:1 1 auto; display:flex; flex-direction:column; }
+.card--wide p { margin-bottom:0; max-width:64ch; }
+.acts { margin-top:auto; display:flex; flex-direction:column; gap:8px; }
+.card--wide .acts { margin-top:0; flex:0 0 240px; }
+.btn { display:block; text-align:center; text-decoration:none; background:var(--navy); color:#fff; font-size:15px; font-weight:600; padding:11px 16px; border-radius:7px; }
+.btn:hover { background:var(--navy-soft); }
+.skill { display:block; text-align:center; padding:7px 12px; font-size:14px; font-weight:500; color:var(--navy); text-decoration:none; border:1px solid var(--line); border-radius:7px; background:#fff; }
+.skill:hover { border-color:var(--orange); color:var(--orange-dk); }
+.skill.mob { border-style:dashed; font-size:13.5px; }
+
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin:0 0 38px; background:var(--wash); border-radius:12px; padding:20px 22px; list-style:none; }
+.steps li { font-size:14.5px; color:var(--muted); display:flex; gap:12px; align-items:flex-start; }
+.steps i { flex:0 0 28px; height:28px; border-radius:50%; background:var(--orange); color:#fff; font-style:normal; font-weight:800; font-size:14px; display:inline-flex; align-items:center; justify-content:center; }
+.steps b { display:block; color:var(--navy); font-size:15px; margin-bottom:2px; }
+
+footer { background:var(--paper); border-top:1px solid #E6E0D3; }
+.foot { max-width:1080px; margin:0 auto; padding:24px 20px calc(28px + env(safe-area-inset-bottom)); font-size:13.5px; color:var(--muted); display:flex; gap:16px; align-items:flex-start; }
+.foot svg { flex:0 0 44px; }
+.foot p + p { margin-top:6px; }
+.foot .brand { font-family:'Jost','Manrope',sans-serif; font-weight:500; font-size:15px; color:var(--night); }
+.foot a { color:var(--night); text-underline-offset:2px; }
+.foot button.linkish { background:none; border:0; padding:0; font:inherit; color:var(--night); text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+
+/* Consenso statistiche */
+.consent { position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:20; max-width:560px; margin:0 auto; background:var(--night); color:var(--light); border-radius:12px; padding:16px 18px; box-shadow:0 10px 30px rgba(0,0,0,.25); font-size:14px; }
+.consent[hidden] { display:none; }
+.consent p { margin-bottom:12px; }
+.consent .row { display:flex; gap:10px; flex-wrap:wrap; }
+.consent button { flex:1 1 140px; font:inherit; font-weight:700; border-radius:7px; padding:10px 14px; cursor:pointer; border:1px solid var(--gold); }
+.consent .yes { background:var(--gold); color:var(--night); }
+.consent .no { background:transparent; color:var(--light); border-color:rgba(241,238,230,.5); }
+
+@media (max-width:600px) {
+  main { padding:22px 14px 30px; }
+  .top-in { padding:10px 14px; }
+  .top-brand { font-size:16px; }
+  .hero { padding:28px 16px 32px; }
+  .intro { gap:14px; margin-bottom:24px; }
+  .intro h2, .sec-h h2 { font-size:20px; }
+  .sec { margin-bottom:30px; }
+  .card { padding:16px; }
+  .card p { margin-bottom:14px; }
+  .card--wide { flex-direction:column; align-items:stretch; gap:0; }
+  .card--wide p { margin-bottom:14px; }
+  .card--wide .acts { flex:0 0 auto; }
+  .start { padding:20px 18px; }
+  .start .btn { width:100%; }
+  .steps { gap:14px; padding:16px; }
+  .foot { padding-left:14px; padding-right:14px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuti">Vai alle guide</a>
+<header class="top">
+  <div class="top-in">
+    <a class="top-brand" href="#top" aria-label="Guide IA, Nashira Studio"><svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M19,52 A15.5,15.5 0 0 0 50,52 A15.5,15.5 0 0 1 81,52" fill="none" stroke="#F1EEE6" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M19,52 A15.5,15.5 0 0 1 50,52 A15.5,15.5 0 0 0 81,52" fill="none" stroke="#E3B341" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M50,36 Q53.52,48.48 66,52 Q53.52,55.52 50,68 Q46.48,55.52 34,52 Q46.48,48.48 50,36 Z" fill="#E3B341" stroke="#2A2540" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="9,76 9,93 30,93" fill="none" stroke="#E3B341" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86,7.5 Q87.65,13.35 93.5,15 Q87.65,16.65 86,22.5 Q84.35,16.65 78.5,15 Q84.35,13.35 86,7.5 Z" fill="#F1EEE6"/>
+</svg><b>Guide <span>IA</span></b></a>
+    <a class="top-store" href="https://nashira-lab.github.io/">Web app Nashira</a>
+  </div>
+</header>
+<div class="hero" id="top">
+  <svg width="76" height="76" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M19,52 A15.5,15.5 0 0 0 50,52 A15.5,15.5 0 0 1 81,52" fill="none" stroke="#F1EEE6" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M19,52 A15.5,15.5 0 0 1 50,52 A15.5,15.5 0 0 0 81,52" fill="none" stroke="#E3B341" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M50,36 Q53.52,48.48 66,52 Q53.52,55.52 50,68 Q46.48,55.52 34,52 Q46.48,48.48 50,36 Z" fill="#E3B341" stroke="#2A2540" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="9,76 9,93 30,93" fill="none" stroke="#E3B341" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86,7.5 Q87.65,13.35 93.5,15 Q87.65,16.65 86,22.5 Q84.35,16.65 78.5,15 Q84.35,13.35 86,7.5 Z" fill="#F1EEE6"/>
+</svg>
+  <h1>Nashira Studio</h1>
+  <div class="sub">Guide IA</div>
+  <hr class="rule">
+  <p>Prompt, Skill e guide gratuite per far lavorare l'intelligenza artificiale al posto tuo, in casa come in ufficio.</p>
+  <nav class="jump" aria-label="Sezioni"><a href="#tutti">Tutti i giorni</a><a href="#studia">Studio</a><a href="#scuola">Scuola</a><a href="#gioca">Gioco</a><a href="#tecnici">Sviluppo e PC</a><a href="#pg">P.G.</a><a href="#libro">Il libro</a></nav>
+</div>
+<main id="contenuti">
+  <div class="intro">
+    <span class="bar"></span>
+    <div>
+      <h2>Strumenti pratici, pronti all'uso</h2>
+      <p>Sono Marco Perini, IT Specialist. Costruisco prompt e guide per far fare all'intelligenza artificiale il lavoro noioso, in casa come in ufficio. Sono gratuiti: scaricali e usali come vuoi.</p>
+      <p class="sign"><b>Nashira Studio</b> &middot; <a href="https://coursera.org/verify/specialization/DM36RMCZHSXL" target="_blank" rel="noopener">Certificato di specializzazione Google AI Essentials</a></p>
+    </div>
+  </div>
+  <div class="start">
+    <div>
+      <h2>Usi ChatGPT, Claude, Copilot o Mistral?</h2>
+      <p>Le guide sono scritte per Gemini, ma i prompt funzionano anche altrove. Questa guida spiega dove incollarli su ogni piattaforma, cosa cambia e quali impostazioni di privacy controllare prima di iniziare.</p>
+    </div>
+    <a class="btn" data-guida="guida-ia-base" href="https://drive.google.com/file/d/1DHCxp4Od4OPL_Wg-rjkbpDIyx-Y0bfaq/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a>
+  </div>
+  <div class="news"><b>Novità:</b> Google sta sostituendo i Gem con le <b>Skill</b> di Gemini. Tutte le guide sono già aggiornate: scarica la guida e il file della Skill, poi caricalo in Gemini dalle impostazioni, alla voce Skill.</div>
+  <section class="sec" id="tutti" aria-labelledby="h-tutti"><div class="sec-h"><h2 id="h-tutti">Per tutti i giorni</h2><span></span></div><p class="sec-p">Assistenti virtuali per le cose di casa: truffe, burocrazia, reclami, tempo, salute, spesa e scrittura.</p><div class="grid grid--4"><article class="card"><span class="code">SAT-1.0</span><h3>Scudo Anti-Truffa</h3><p>Incolla l&#x27;SMS, la mail o la chat che ti ha messo fretta: ti dice con un semaforo se è una truffa, cosa fare nei prossimi cinque minuti e, se serve, come prepararti alla denuncia.</p><div class="acts"><a class="btn" data-guida="scudo-anti-truffa" href="https://drive.google.com/file/d/1ceNSyaavbuTwM8r3DITm4mhSYHHuNVce/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="scudo-anti-truffa-skill" href="https://drive.google.com/file/d/1TeTb581JUHAud5u4jhKeco0n20KRgctk/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="scudo-anti-truffa-smartphone" href="https://drive.google.com/file/d/1k6UOZdm7TPxBFD5RWEaz7bCt0y06yNcr/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">TDB-1.1</span><h3>Traduttore di Burocrazia</h3><p>Fotografa o incolla una lettera, una cartella o una bolletta: ti spiega in parole semplici cosa dice, quanto è urgente, entro quando muoverti e a chi rivolgerti.</p><div class="acts"><a class="btn" data-guida="traduttore-burocrazia" href="https://drive.google.com/file/d/1x0qSYR0AxnEKfaMXxsGYH5J1LiX9OSL_/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="traduttore-burocrazia-skill" href="https://drive.google.com/file/d/1lYnBwRZdY88VRegqyXBHgJpQ2DPdyzHn/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="traduttore-burocrazia-smartphone" href="https://drive.google.com/file/d/1_b4d9-mD8WoZZkfQGsdjfj1SzGp43egE/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">SDR-1.1</span><h3>Segretario dei Reclami</h3><p>Prepara disdette, reclami e diffide per telefonia, energia e assicurazioni, con il tono giusto e i riferimenti di legge. Se non ti rispondono, ti dice come andare avanti.</p><div class="acts"><a class="btn" data-guida="segretario-reclami" href="https://drive.google.com/file/d/1FH4TCGN2PNds6FaEWjROjOR21ypksgOk/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="segretario-reclami-skill" href="https://drive.google.com/file/d/1U1NMICW0WGsCFhFUtfIOftt0J_BT6doa/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="segretario-reclami-smartphone" href="https://drive.google.com/file/d/1D6b_F6gBjCQNATXYd7KfUUvR6YAa7bGD/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">AZ-1.0</span><h3>Attrito Zero</h3><p>Registra i piccoli intoppi che ti rubano tempo ogni giorno, ne calcola il costo annuo e ti propone una contromisura a settimana.</p><div class="acts"><a class="btn" data-guida="attrito-zero" href="https://drive.google.com/file/d/1dvJaRrTnKwd_trRvoGl4HJJSAaUQ_5YG/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="attrito-zero-skill" href="https://drive.google.com/file/d/1IAAiCg1fBh_I4fUPbaXCHQ5DMlbqpZvU/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="attrito-zero-smartphone" href="https://drive.google.com/file/d/1SADUxfLXDnKRO_X1O5xhNEbwQxIe3N0y/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">LEM-4.0</span><h3>Lettore esami medici</h3><p>Spiega referti e analisi di laboratorio in parole semplici, con un sistema a semaforo. Non formula diagnosi.</p><div class="acts"><a class="btn" data-guida="esami-medici" href="https://drive.google.com/file/d/1bqr0xMrFJhLQ9iqUxby3l-XlGJGYXn_b/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="esami-medici-skill" href="https://drive.google.com/file/d/1RWuEuer3UXdFqLqlogosq6aAONkjIvkz/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="esami-medici-smartphone" href="https://drive.google.com/file/d/1DdBsJRVQ3YtRrUsyXgPtOVIjHzcfB1UL/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">MDS-1.0</span><h3>Menu, dieta e spesa</h3><p>Pianifica i pasti della settimana tenendo conto di diete e allergie, e genera la lista della spesa divisa per reparti.</p><div class="acts"><a class="btn" data-guida="menu-spesa" href="https://drive.google.com/file/d/11FoQwtMV2MlS_Yji42FnKWoIH5drW56o/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="menu-spesa-skill" href="https://drive.google.com/file/d/175Ei2_LkdAUtAevh1lYKJtHm9QfvtSm6/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="menu-spesa-smartphone" href="https://drive.google.com/file/d/1felokTxNNo_olyQewzVybwQ7GFrGnUJf/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">PED-1.2</span><h3>Consulente Pediatrico</h3><p>Poche domande e una risposta breve: quanto è urgente, cosa fare e quando chiamare il pediatra. Indicazioni orientative, che non sostituiscono la visita.</p><div class="acts"><a class="btn" data-guida="consulente-pediatrico" href="https://drive.google.com/file/d/1i9lszlWtmALoARF6G2n39vM66Hg3DBiG/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="consulente-pediatrico-skill" href="https://drive.google.com/file/d/1QGgu5N6Z2x8pae0FkLBPp3zeVvU2yG35/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="consulente-pediatrico-smartphone" href="https://drive.google.com/file/d/1MOiyqRLoEVrzEQzySHiJx1MhUhSCBEjv/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">VOU-1.0</span><h3>Voce Umana</h3><p>Rende naturali i testi che sembrano scritti da un&#x27;intelligenza artificiale, senza cambiarne il contenuto: fatti, nomi e numeri restano quelli.</p><div class="acts"><a class="btn" data-guida="voce-umana" href="https://drive.google.com/file/d/1PU17MSkomKwr91iOojvyPdmxM-vILVJ7/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="voce-umana-skill" href="https://drive.google.com/file/d/1mz0TioYwNPN40xKO0t3Id_SMDmuKPmaG/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="voce-umana-smartphone" href="https://drive.google.com/file/d/1iuiFrAENaNk9LXgnd6p-Zz9b_kfT-1RJ/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></div></section><section class="sec" id="studia" aria-labelledby="h-studia"><div class="sec-h"><h2 id="h-studia">Per chi studia</h2><span></span></div><p class="sec-p">Un tutor personale per studenti, dalle elementari alle superiori, e per i genitori che li seguono.</p><article class="card card--wide"><div><span class="code">RSM-2.1</span><h3>Ripetizioni su Misura</h3><p>Capisce a che scuola vai, spiega, ti interroga, e se non hai capito ricomincia da un altro lato finché non ci arrivi. Con il modulo Piano di Recupero: dalla pagella a un piano di tre settimane, materia per materia.</p></div><div class="acts"><a class="btn" data-guida="ripetizioni-su-misura" href="https://drive.google.com/file/d/1G-ftZA6ma7_hi5AXFBndwdMfkxSi_dvG/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="ripetizioni-su-misura-skill" href="https://drive.google.com/file/d/18RRI3vEvFIghfJSXBPWW2-Dew2MvSoGn/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="ripetizioni-su-misura-smartphone" href="https://drive.google.com/file/d/1Om3VsYF-btKotGnqAJcNBUiQtnZyEVQK/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></section><section class="sec" id="scuola" aria-labelledby="h-scuola"><div class="sec-h"><h2 id="h-scuola">Per chi lavora nella scuola</h2><span></span></div><p class="sec-p">Assistenti per il personale ATA delle scuole.</p><article class="card card--wide"><div><span class="code">ATA-1.1</span><h3>Bussola ATA</h3><p>Chiarisce cosa rientra nelle mansioni del collaboratore scolastico e cosa no, aiuta con le pratiche di lavoro e indica cosa chiedere, come e a chi.</p></div><div class="acts"><a class="btn" data-guida="bussola-ata" href="https://drive.google.com/file/d/1UTLC0jiyPiGsoU-b5ee7vSzK2ySvfSZQ/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="bussola-ata-skill" href="https://drive.google.com/file/d/1sPHz47BXVAbkoMUHQakSgT6Suf35gbow/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="bussola-ata-smartphone" href="https://drive.google.com/file/d/1fn-_SMMHXGL5ph7bSsnlIW4LYPi-TkwF/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></section><section class="sec" id="gioca" aria-labelledby="h-gioca"><div class="sec-h"><h2 id="h-gioca">Per chi gioca</h2><span></span></div><p class="sec-p">Conti chiari prima di giocare. Il gioco è vietato ai minori e può causare dipendenza.</p><article class="card card--wide"><div><span class="code">LOT-1.0</span><h3>Il Conto del Lotto</h3><p>Mette in chiaro quanto costa davvero una giocata: probabilità reali, vincita attesa e spesa nel tempo. Non promette numeri vincenti: aiuta a decidere quanto giocare, o se non giocare affatto.</p></div><div class="acts"><a class="btn" data-guida="conto-del-lotto" href="https://drive.google.com/file/d/1gRrgMYn0cf7lQpsDeY4wbGc0P0XyyMp8/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="conto-del-lotto-skill" href="https://drive.google.com/file/d/1dj___UicX4weOJttOesPrXf8S4loHrod/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="conto-del-lotto-smartphone" href="https://drive.google.com/file/d/1aQrCDysKb9WOiNPOgAXivRjf_1vKwGlb/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></section><section class="sec" id="tecnici" aria-labelledby="h-tecnici"><div class="sec-h"><h2 id="h-tecnici">Per chi sviluppa e ripara</h2><span></span></div><p class="sec-p">Skill tecniche per costruire software, correggere app e risolvere guasti di Windows.</p><div class="grid grid--3"><article class="card"><span class="code">DEV-5.1</span><h3>DevVision</h3><p>Dall&#x27;idea al software verificato: un piccolo gruppo di sviluppo (progetto, architettura, codice, debug, revisione) che procede per tappe approvate.</p><div class="acts"><a class="btn" data-guida="devvision" href="https://drive.google.com/file/d/1lZqQNZPX55zqXY99MeJgOJT3aORWyxqd/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="devvision-skill" href="https://drive.google.com/file/d/1vKQ4F9leFlZGU7UGgXHOgiHido8NP8sP/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="devvision-smartphone" href="https://drive.google.com/file/d/1Pe2vAxaCK1zCObu04eURVJyXRjch4QvR/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">MDD-2.1</span><h3>Mobile Deep Debugger</h3><p>Trova la causa dei difetti nelle app iOS e Android con prove ed esperimenti, e propone la correzione più piccola che basta.</p><div class="acts"><a class="btn" data-guida="mobile-debugger" href="https://drive.google.com/file/d/1h7ebm-RWegzkacs3nsn0qsoPknGEv3DD/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="mobile-debugger-skill" href="https://drive.google.com/file/d/1eKtXu_yql05GYqztGgI0DNkU9M4M_ZDW/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="mobile-debugger-smartphone" href="https://drive.google.com/file/d/1gQK5psxm11ABpS8IsArVY0RfRbNtUktU/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">PIW-1.2</span><h3>Pronto Intervento Windows</h3><p>Diagnosi guidata dei guasti di Windows e dell&#x27;hardware: un passo alla volta, con il livello di rischio di ogni comando.</p><div class="acts"><a class="btn" data-guida="pronto-intervento-windows" href="https://drive.google.com/file/d/1fsYsJD0SmfewV_oU1SKw23jcIUnv_dmI/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="pronto-intervento-windows-skill" href="https://drive.google.com/file/d/1mS6rMnLLvW0KFcxYVeirgtwboxbtodoF/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="pronto-intervento-windows-smartphone" href="https://drive.google.com/file/d/1JD2t9uaPYwqGPdW8zsOrMJ0NZCwgaTvT/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></div></section><section class="sec" id="pg" aria-labelledby="h-pg"><div class="sec-h"><h2 id="h-pg">Per chi si occupa di P.G.</h2><span></span></div><p class="sec-p">Prompt pensati per il lavoro d&#x27;ufficio di chi si occupa di verbali, annotazioni e atti. La responsabilità dell&#x27;atto resta di chi lo firma: ogni testo prodotto va riletto e verificato.</p><div class="grid grid--2"><article class="card"><span class="code">APG-3.1</span><h3>Assistente P.G.</h3><p>Bozze di informative e annotazioni, revisione conservativa di S.I.T. e trascrizioni, check-list per gli scenari operativi e lettura delle direttive del PM.</p><div class="acts"><a class="btn" data-guida="assistente-pg" href="https://drive.google.com/file/d/1HUUpl1PBUjRb95J8cex39DHJ9B-ZrkEy/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="assistente-pg-skill" href="https://drive.google.com/file/d/1vke56UIQKhA-ZwGisTxsJyf0cH0FWI_Y/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="assistente-pg-smartphone" href="https://drive.google.com/file/d/1Vu-FmHCNDm9VUUuk_cpakJoNgC6RTf6g/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article><article class="card"><span class="code">APG-1.3.1</span><h3>Redattore annotazioni</h3><p>Trasforma note grezze in una bozza cronologica di annotazione ai sensi dell&#x27;art. 357 c.p.p., con pseudonimi per i minori e avviso sulla responsabilità dell&#x27;operante.</p><div class="acts"><a class="btn" data-guida="annotazioni" href="https://drive.google.com/file/d/17s1MNlFYEBpJyRnsb9HLhzDfVHtEiiqy/view?usp=sharing" target="_blank" rel="noopener">Scarica la guida</a><a class="skill" data-guida="annotazioni-skill" href="https://drive.google.com/file/d/1ZWmJ3DqHTCfEKpSUZtecRf-yT0GdBHdr/view?usp=sharing" target="_blank" rel="noopener">Scarica la Skill (.zip)</a><a class="skill mob" data-guida="annotazioni-smartphone" href="https://drive.google.com/file/d/1lRYHgJpzr4GlYi34vmh2FNisLEaqxqs6/view?usp=sharing" target="_blank" rel="noopener">Edizione smartphone</a></div></article></div></section>
+  <ol class="steps" aria-label="Come si usa una Skill">
+    <li><i>1</i><div><b>Scarica guida e Skill</b>La guida spiega tutto; il file .zip contiene la Skill pronta.</div></li>
+    <li><i>2</i><div><b>Caricala in Gemini</b>Dall'ingranaggio apri «Skill» e carica il file, oppure incolla il testo.</div></li>
+    <li><i>3</i><div><b>Richiamala con /</b>In qualsiasi chat digita / e scegli la Skill che ti serve.</div></li>
+  </ol>
+  <section class="sec" id="libro" aria-labelledby="h-libro">
+    <div class="sec-h"><h2 id="h-libro">Chi c'è dietro le guide</h2><span></span></div>
+    <p class="sec-p">La storia di Nashira Studio e di tutte le creazioni, in un libro da sfogliare anche sul telefono.</p>
+    <article class="card card--wide"><div><span class="code">LIBRO · 24 PAGINE</span><h3>Il libro delle creazioni</h3><p>Come nascono le guide, le web app e le Skill, le regole che seguo in ogni lavoro e il catalogo completo. Edizione digitale, con link e QR cliccabili, aggiornata al 28 novembre 2026: le versioni più recenti delle guide sono sempre su questa pagina.</p></div><div class="acts"><a class="btn" data-guida="libro-creazioni" href="https://drive.google.com/file/d/1ZnJ4JxXsjqWzrkrQRjPZZLu6bc33zuIt/view?usp=sharing" target="_blank" rel="noopener">Sfoglia il libro (PDF)</a></div></article>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<path d="M19,52 A15.5,15.5 0 0 0 50,52 A15.5,15.5 0 0 1 81,52" fill="none" stroke="#2A2540" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M19,52 A15.5,15.5 0 0 1 50,52 A15.5,15.5 0 0 0 81,52" fill="none" stroke="#E3B341" stroke-width="8.5" stroke-linecap="round"/>
+<path d="M50,36 Q53.52,48.48 66,52 Q53.52,55.52 50,68 Q46.48,55.52 34,52 Q46.48,48.48 50,36 Z" fill="#E3B341" stroke="#2A2540" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="9,76 9,93 30,93" fill="none" stroke="#E3B341" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86,7.5 Q87.65,13.35 93.5,15 Q87.65,16.65 86,22.5 Q84.35,16.65 78.5,15 Q84.35,13.35 86,7.5 Z" fill="#2A2540"/>
+</svg>
+    <div>
+      <p>Le guide sono materiale divulgativo gratuito, senza alcun carattere ufficiale. Chi le usa resta responsabile del risultato: ogni testo prodotto va sempre riletto e verificato.</p>
+      <p class="brand">&copy; 2026 Marco Perini &middot; Nashira Studio</p>
+      <p>Testi e prompt di Marco Perini, IT Specialist &middot; <a href="https://coursera.org/verify/specialization/DM36RMCZHSXL" target="_blank" rel="noopener">Certificato Google AI Essentials</a> &middot; Segnalazioni: <a href="https://t.me/StudioNashirabot" target="_blank" rel="noopener">Telegram @StudioNashirabot</a> &middot; <a href="https://nashira-lab.github.io/">Web app Nashira</a></p>
+      <p>Statistiche anonime solo con il tuo consenso (Google Analytics). <button class="linkish" type="button" id="consent-open">Cambia scelta</button> &middot; Edizione GUIDE-WEB-1.0-MP-2611</p>
+    </div>
+  </div>
+</footer>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Statistiche" hidden>
+  <p>Posso contare visite e download in forma anonima con Google Analytics? Mi aiuta a capire quali guide servono di più. Nessun dato è usato per pubblicità.</p>
+  <div class="row"><button class="yes" type="button" id="consent-yes">Accetto</button><button class="no" type="button" id="consent-no">No, grazie</button></div>
+</div>
+<script>
+(function () {
+  var GA = 'G-4WDTP7MVMW', KEY = 'nashira-guide-consenso';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA, { anonymize_ip: true });
+  }
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var box = document.getElementById('consent');
+  function decide(v) {
+    save(v); box.hidden = true;
+    if (v === 'si') { gtag('consent', 'update', { analytics_storage: 'granted' }); load(); }
+    else { gtag('consent', 'update', { analytics_storage: 'denied' }); }
+  }
+  document.getElementById('consent-yes').addEventListener('click', function () { decide('si'); });
+  document.getElementById('consent-no').addEventListener('click', function () { decide('no'); });
+  document.getElementById('consent-open').addEventListener('click', function () { box.hidden = false; });
+  var c = read();
+  if (c === 'si') { gtag('consent', 'update', { analytics_storage: 'granted' }); load(); }
+  else if (c !== 'no') { box.hidden = false; }
+  document.querySelectorAll('[data-guida]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (loaded) gtag('event', 'download_guida', { guida: a.getAttribute('data-guida') });
+    });
+  });
+})();
+</script>
+</body>
+</html>
