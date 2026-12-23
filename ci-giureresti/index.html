@@ -345,7 +345,7 @@ async function card(z){
   const tx=(s,x,y,f,col,al='left')=>{g.font=f+' Jost, "Century Gothic", sans-serif';g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y,1000)};
   g.fillStyle='#2a2540';g.fillRect(0,0,1080,1920);
   tx('Ci giureresti?',48,104,'600 92px','#f1eee6');
-  tx(z.fal?`Io ho giurato su ${z.fal} ${z.fal===1?'cosa sbagliata':'cose sbagliate'}.`:`Ho visto bene ${z.ok} dettagli su ${Q.length}.`,48,198,'500 46px','#e3b341');
+  tx(z.fal?`Io ho giurato su ${z.fal} ${z.fal===1?'cosa sbagliata':'cose sbagliate'}.`:z.ok===Q.length?'Ho visto tutto.':'Non ho giurato su niente di falso.',48,198,'500 46px','#e3b341');
   g.fillStyle='#f1eee6';g.fillRect(0,232,1080,66);tx('Quello che ho raccontato',48,280,'500 42px','#2a2540');g.drawImage(a,0,298,1080,698);
   g.fillStyle='#e3b341';g.fillRect(0,1004,1080,66);tx('Quello che è successo',48,1052,'500 42px','#2a2540');g.drawImage(b,0,1070,1080,698);
   tx('E tu, ci giureresti?',48,1862,'600 56px','#f1eee6');await $('logo').decode().catch(()=>{});g.drawImage($('logo'),760,1782,308,120);
