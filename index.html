@@ -24,10 +24,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A2540'/%3E%3Cpath d='M30 10 L34 26 L50 30 L34 34 L30 50 L26 34 L10 30 L26 26Z' fill='%23E3B341'/%3E%3Ccircle cx='48' cy='14' r='4' fill='%235BB5A6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/comune/vetrina.css">
 <style>
   :root{
     --carta:#F7F4EE; --notte:#2A2540; --notte-2:#3A3358; --stella:#E3B341;
-    --aurora:#5BB5A6; --filo:#E4DED3; --testo:#2A2540; --tenue:#6B6680;
+    --aurora:#5BB5A6; --filo:#E4DED3; --testo:#2A2540; --tenue:#6B6680; --titoli:Sora,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--carta);color:var(--testo);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -41,6 +42,9 @@
   h1{font:700 clamp(32px,7vw,52px)/1.08 Sora,sans-serif;margin:0 0 12px}
   h1 em{font-style:normal;color:var(--stella)}
   .intro{max-width:560px;margin:0;font-size:17px;color:#D9D5E6}
+  .guide{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:8px 18px;border:1.5px solid var(--stella);border-radius:12px;color:var(--stella);font-weight:600;text-decoration:none}
+  .guide:hover{background:rgba(227,179,65,.14)}
+  .guide:focus-visible{outline:3px solid #fff;outline-offset:3px}
   main{padding:8px 20px 56px}
   .barra{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px}
   .cerca{flex:1 1 260px;position:relative}
@@ -69,28 +73,6 @@
   .badge.nuova::before{background:#fff}
   .ver{font-size:12.5px;color:var(--tenue);margin-top:2px}
   .novita{font-size:14px;background:#FBF4E2;border-radius:10px;padding:8px 11px;color:var(--notte)}
-  .dono{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:18px 20px;border-radius:20px;background:var(--notte);color:#fff;text-decoration:none}
-  .dono[hidden]{display:none}
-  .dono svg{width:84px;flex:none}
-  .dono b{display:block;font:700 22px/1.2 Sora,sans-serif}
-  .dono span span{display:block;margin-top:5px;color:#D9D5E6}
-  .dono .invito{color:var(--stella);font-weight:600}
-  .dono:focus-visible{outline:3px solid var(--stella);outline-offset:3px}
-  .notizie{display:flex;align-items:stretch;height:46px;background:#1F1B31;color:#fff;font-size:15px}
-  .notizie[hidden]{display:none}
-  .notizie strong{flex:none;display:flex;align-items:center;padding:0 14px;background:var(--stella);color:var(--notte);font:600 14px Sora,sans-serif}
-  .nastro{flex:1;min-width:0;overflow:hidden}
-  .giro{display:flex;width:max-content;height:100%;animation:scorri var(--durata,60s) linear infinite}
-  .giro ul{display:flex;margin:0;padding:0;list-style:none}
-  .giro a{display:flex;align-items:center;height:100%;padding:0 22px;white-space:nowrap;text-decoration:none}
-  .giro a:hover{text-decoration:underline;text-underline-offset:4px}
-  .giro small{margin-left:9px;font-size:13px;color:var(--stella)}
-  .notizie :focus-visible{outline:2px solid var(--stella);outline-offset:-4px}
-  .notizie.ferma .giro,.nastro:hover .giro,.nastro:focus-within .giro{animation-play-state:paused}
-  .notizie button{flex:none;width:46px;border:0;background:#3A3358;color:#fff;cursor:pointer;display:grid;place-items:center}
-  .notizie button svg{width:16px;height:16px;fill:currentColor}
-  @keyframes scorri{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.giro{animation:none}.giro ul+ul,.notizie button{display:none}.nastro{overflow-x:auto}}
   footer{text-align:center;color:var(--tenue);font-size:13px;padding:0 20px 34px}
 </style>
 </head>
@@ -108,6 +90,7 @@
     </div>
     <h1>Nashira <em>Lab</em></h1>
     <p class="intro">Strumenti gratuiti, semplici e pronti da usare dal telefono. Niente registrazione: apri e parti.</p>
+    <a class="guide" href="https://nashira-lab.github.io/guide/">Guide IA gratuite</a>
   </div>
 </header>
 
@@ -215,53 +198,10 @@ function disegna(){
   vuoto.style.display = lista.length ? 'none' : 'block';
 }
 
-// Il pacco in cima si vede fino al 6 gennaio 2027, poi sparisce da solo. La scheda resta.
-document.getElementById('dono').hidden = new Date() >= new Date(2027, 0, 7);
-
 cerca.addEventListener('input', disegna);
 creaFiltri();
 disegna();
-
-// ===== RIGA NOTIZIE IA =====
-// L'elenco lo aggiorna GitHub (.github/workflows/notizie.yml) nel ramo "notizie".
-// Se non è raggiungibile si usa la copia notizie.json del sito; senza notizie recenti la riga sparisce.
-(async () => {
-  const riga = document.getElementById('notizie'), giro = document.getElementById('giro'), tasto = document.getElementById('ferma');
-  const FONTI = ['https://raw.githubusercontent.com/nashira-lab/nashira-lab.github.io/notizie/notizie.json', 'notizie.json'];
-  let voci = [];
-  for (const url of FONTI) {
-    try {
-      const r = await fetch(url, {signal: AbortSignal.timeout(5000)});
-      if (!r.ok) continue;
-      const d = await r.json();
-      voci = d.notizie.filter(n => typeof n.titolo === 'string' && n.titolo && /^https:\/\//.test(n.link) && Date.now() - Date.parse(n.data) < 7 * 864e5).slice(0, 12);
-      if (voci.length) break;
-    } catch (e) { /* si prova la fonte successiva */ }
-  }
-  if (!voci.length) { riga.hidden = true; return; }
-  const lista = copia => {
-    const ul = document.createElement('ul');
-    if (copia) ul.setAttribute('aria-hidden', 'true');
-    voci.forEach(n => {
-      const li = document.createElement('li'), a = document.createElement('a'), f = document.createElement('small');
-      a.href = n.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.titolo;
-      if (copia) a.tabIndex = -1;
-      f.textContent = String(n.fonte || ''); a.append(f); li.append(a); ul.append(li);
-    });
-    return ul;
-  };
-  const prima = lista(false);
-  giro.append(prima);
-  // con poche notizie o schermi larghi si ripete l'elenco, così non restano vuoti
-  const volte = Math.max(1, Math.ceil(giro.parentElement.clientWidth / prima.offsetWidth));
-  for (let i = 1; i < volte * 2; i++) giro.append(lista(true));
-  giro.style.setProperty('--durata', Math.round(prima.offsetWidth * volte / 55) + 's');
-  tasto.onclick = () => {
-    const f = riga.classList.toggle('ferma');
-    tasto.setAttribute('aria-label', f ? 'Fai ripartire lo scorrimento' : 'Ferma lo scorrimento');
-    tasto.querySelector('path').setAttribute('d', f ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
-  };
-})();
 </script>
+<script src="/comune/vetrina.js"></script>
 </body>
 </html>

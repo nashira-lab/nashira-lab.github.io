@@ -31,6 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <!-- Edizione GUIDE-WEB-1.0-MP-2611 · 28/11/2026 · pagina autonoma su GitHub Pages (prima era un blocco incorporato in Google Sites).
      Novità: scorrimento normale su ogni dispositivo; statistiche Google Analytics solo dopo il consenso. -->
+<link rel="stylesheet" href="/comune/vetrina.css">
 <style>
 :root {
   --night:#2A2540; --night-2:#363052; --gold:#E3B341; --gold-dk:#B98A1E; --light:#F1EEE6; --paper:#F7F4EE;
@@ -156,6 +157,11 @@ footer { background:var(--paper); border-top:1px solid #E6E0D3; }
 </head>
 <body>
 <a class="skip" href="#contenuti">Vai alle guide</a>
+<section class="notizie" id="notizie" aria-label="Ultime notizie sull'intelligenza artificiale">
+  <strong>Notizie IA</strong>
+  <div class="nastro"><div class="giro" id="giro"></div></div>
+  <button type="button" id="ferma" aria-label="Ferma lo scorrimento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+</section>
 <header class="top">
   <div class="top-in">
     <a class="top-brand" href="#top" aria-label="Guide IA, Nashira Studio"><svg width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -183,6 +189,10 @@ footer { background:var(--paper); border-top:1px solid #E6E0D3; }
   <nav class="jump" aria-label="Sezioni"><a href="#tutti">Tutti i giorni</a><a href="#famiglia">Conti di famiglia</a><a href="#studia">Studio</a><a href="#scuola">Scuola</a><a href="#gioca">Gioco</a><a href="#tecnici">Sviluppo e PC</a><a href="#pg">P.G.</a><a href="#libro">Il libro</a></nav>
 </div>
 <main id="contenuti">
+  <a class="dono" id="dono" href="https://nashira-lab.github.io/filo-diretto/" hidden>
+    <svg viewBox="50 48 220 230" aria-hidden="true"><rect x="72" y="150" width="176" height="122" rx="6" fill="#8d2f45"/><rect x="150" y="128" width="20" height="144" fill="#E3B341"/><rect x="60" y="122" width="200" height="34" rx="6" fill="#a83c54"/><rect x="150" y="122" width="20" height="34" fill="#E3B341"/><path d="M160 118C120 60 60 58 74 92C82 116 130 118 160 118C190 118 238 116 246 92C260 58 200 60 160 118" fill="none" stroke="#E3B341" stroke-width="10"/></svg>
+    <span><b>C'è un regalo per te</b><span>Buone feste da Nashira Studio.</span><span class="invito">Aprilo</span></span>
+  </a>
   <div class="intro">
     <span class="bar"></span>
     <div>
@@ -269,5 +279,6 @@ footer { background:var(--paper); border-top:1px solid #E6E0D3; }
   });
 })();
 </script>
+<script src="/comune/vetrina.js"></script>
 </body>
 </html>

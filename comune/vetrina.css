@@ -1,0 +1,25 @@
+/* Riga notizie e pacco regalo: file comune allo store e alla pagina guide. */
+.notizie{display:flex;align-items:stretch;height:46px;background:#1F1B31;color:#fff;font-size:15px}
+.notizie[hidden]{display:none}
+.notizie strong{flex:none;display:flex;align-items:center;padding:0 14px;background:#E3B341;color:#2A2540;font-family:var(--titoli,inherit);font-weight:600;font-size:14px}
+.nastro{flex:1;min-width:0;overflow:hidden}
+.giro{display:flex;width:max-content;height:100%;animation:scorri var(--durata,60s) linear infinite}
+.giro ul{display:flex;margin:0;padding:0;list-style:none}
+.giro a{display:flex;align-items:center;height:100%;padding:0 22px;white-space:nowrap;text-decoration:none}
+.giro a:hover{text-decoration:underline;text-underline-offset:4px}
+.giro small{margin-left:9px;font-size:13px;color:#E3B341}
+.notizie :focus-visible{outline:2px solid #E3B341;outline-offset:-4px}
+.notizie.ferma .giro,.nastro:hover .giro,.nastro:focus-within .giro{animation-play-state:paused}
+.notizie button{flex:none;width:46px;border:0;background:#3A3358;color:#fff;cursor:pointer;display:grid;place-items:center}
+.notizie button svg{width:16px;height:16px;fill:currentColor}
+@keyframes scorri{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.giro{animation:none}.giro ul+ul,.notizie button{display:none}.nastro{overflow-x:auto}}
+.dono{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:18px 20px;border-radius:20px;background:#2A2540;color:#fff;text-decoration:none}
+.dono[hidden]{display:none}
+.dono svg{width:84px;flex:none}
+.dono b{display:block;font-family:var(--titoli,inherit);font-weight:700;font-size:22px;line-height:1.2}
+.dono span span{display:block;margin-top:5px;color:#D9D5E6}
+.dono .invito{color:#E3B341;font-weight:600}
+.dono:focus-visible{outline:3px solid #E3B341;outline-offset:3px}
+.dono,.notizie{box-sizing:border-box}
+.dono b,.notizie strong{line-height:1.2}
