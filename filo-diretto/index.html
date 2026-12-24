@@ -189,6 +189,8 @@ let B=nuovo(), D=null, chiave='', anteprima=false;
 function pulisci(t){t=String(t).trim().replace(/[\s().\/-]/g,'');if(t.startsWith('00'))t='+'+t.slice(2);return /^\+?\d{3,15}$/.test(t)?t:''}
 function perWa(t){t=pulisci(t);if(!t)return '';if(t[0]==='+')return t.length>=9?t.slice(1):'';return t.length>=8?'39'+t:''}
 
+const colore=c=>Number.isInteger(c)&&c>=0&&c<COL.length?c:0;
+
 /* dati <-> link. Tutto ciò che arriva dal link viene ricontrollato. */
 function codifica(b){
  const a=[1,b.per.trim(),b.da.trim(),b.msg.trim(),b.sos?1:0,b.v.map(x=>[x.n.trim(),pulisci(x.t),x.k,x.c])];
@@ -200,8 +202,8 @@ function decodifica(h){
   const s=atob(h.replace(/-/g,'+').replace(/_/g,'/'));
   const a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0))));
   if(!Array.isArray(a)||a[0]!==1||!Array.isArray(a[5]))return null;
-  const tx=(x,n)=>typeof x==='string'?x.slice(0,n):'';
-  const v=a[5].slice(0,MAX).filter(Array.isArray).map(x=>({n:tx(x[0],22),t:pulisci(tx(x[1],20)),k:x[2]==='w'?'w':'t',c:COL[x[3]]?x[3]:0})).filter(x=>x.n&&x.t&&(x.k==='t'||perWa(x.t)));
+  const tx=(x,n)=>typeof x==='string'?x.slice(0,n).replace(/[\ud800-\udbff]$/,''):'';
+  const v=a[5].slice(0,MAX).filter(Array.isArray).map(x=>({n:tx(x[0],22),t:pulisci(tx(x[1],20)),k:x[2]==='w'?'w':'t',c:colore(x[3])})).filter(x=>x.n&&x.t&&(x.k==='t'||perWa(x.t)));
   return v.length||a[4]?{per:tx(a[1],24),da:tx(a[2],30),msg:tx(a[3],240),sos:!!a[4],v}:null;
  }catch{return null}
 }
@@ -236,7 +238,10 @@ function apri(){
   $('tira').scrollIntoView({block:'nearest'});
  },lento);
 }
-function dentro(){if(D){if(!anteprima)mem.set('filo-aperto',chiave);telefono()}else mostra('scopri')}
+/* più regali sullo stesso telefono: si ricordano gli ultimi venti aperti */
+function aperti(){try{const a=JSON.parse(mem.get('filo-aperti'));return Array.isArray(a)?a:[]}catch{return []}}
+function segna(){mem.set('filo-aperti',JSON.stringify([...aperti().filter(x=>x!==chiave),chiave].slice(-20)))}
+function dentro(){if(D){if(!anteprima)segna();telefono()}else mostra('scopri')}
 $('tira').onclick=apri;$('pacco').onclick=apri;
 
 /* ---- telefono ---- */
@@ -327,9 +332,9 @@ if(location.protocol==='file:'){$('scarica').hidden=true;$('scaricaNota').hidden
 /* ---- avvio ---- */
 function avvio(){
  anteprima=false;D=null;chiave=location.hash.slice(1);
- if(chiave){D=decodifica(chiave);if(D){if(mem.get('filo-aperto')===chiave)telefono();else pacco(D);return}
+ if(chiave){D=decodifica(chiave);if(D){if(aperti().includes(chiave))telefono();else pacco(D);return}
 mostra('rotto');return}
- try{const b=JSON.parse(mem.get('filo-bozza'));if(b&&Array.isArray(b.v)&&b.v.length)B={...nuovo(),...b,v:b.v.slice(0,MAX).map((x,i)=>({...vuota(i),...x}))}}catch{}
+ try{const b=JSON.parse(mem.get('filo-bozza'));if(b&&Array.isArray(b.v)&&b.v.length){const tx=x=>typeof x==='string'?x:'';B={per:tx(b.per),da:tx(b.da),msg:tx(b.msg),sos:b.sos!==false,v:b.v.slice(0,MAX).map(x=>({n:tx(x?.n),t:tx(x?.t),k:x?.k==='w'?'w':'t',c:colore(x?.c)}))}}}catch{}
  pacco(null);
 }
 addEventListener('hashchange',avvio);avvio();
