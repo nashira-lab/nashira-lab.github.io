@@ -69,6 +69,13 @@
   .badge.nuova::before{background:#fff}
   .ver{font-size:12.5px;color:var(--tenue);margin-top:2px}
   .novita{font-size:14px;background:#FBF4E2;border-radius:10px;padding:8px 11px;color:var(--notte)}
+  .dono{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:18px 20px;border-radius:20px;background:var(--notte);color:#fff;text-decoration:none}
+  .dono[hidden]{display:none}
+  .dono svg{width:84px;flex:none}
+  .dono b{display:block;font:700 22px/1.2 Sora,sans-serif}
+  .dono span span{display:block;margin-top:5px;color:#D9D5E6}
+  .dono .invito{color:var(--stella);font-weight:600}
+  .dono:focus-visible{outline:3px solid var(--stella);outline-offset:3px}
   footer{text-align:center;color:var(--tenue);font-size:13px;padding:0 20px 34px}
 </style>
 </head>
@@ -85,6 +92,10 @@
 </header>
 
 <main class="wrap">
+  <a class="dono" id="dono" href="https://nashira-lab.github.io/filo-diretto/" hidden>
+    <svg viewBox="50 48 220 230" aria-hidden="true"><rect x="72" y="150" width="176" height="122" rx="6" fill="#8d2f45"/><rect x="150" y="128" width="20" height="144" fill="#E3B341"/><rect x="60" y="122" width="200" height="34" rx="6" fill="#a83c54"/><rect x="150" y="122" width="20" height="34" fill="#E3B341"/><path d="M160 118C120 60 60 58 74 92C82 116 130 118 160 118C190 118 238 116 246 92C260 58 200 60 160 118" fill="none" stroke="#E3B341" stroke-width="10"/></svg>
+    <span><b>C'è un regalo per te</b><span>Buone feste da Nashira Studio.</span><span class="invito">Aprilo</span></span>
+  </a>
   <div class="barra">
     <label class="cerca">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -102,6 +113,10 @@
 <script>
 // ===== ELENCO STRUMENTI: per aggiungerne uno, copia una riga e cambia i campi =====
 const STRUMENTI = [
+  { titolo: "Filo diretto", categoria: "Famiglia", icona: "🎁",
+    descrizione: "Il telefono semplice da regalare a genitori e nonni: pochi pulsanti grandi con i numeri giusti già dentro.",
+    link: "https://nashira-lab.github.io/filo-diretto/",
+    versione: "1.0", aggiornata: "2026-12-24", nuova: true, novita: "Si riceve come un pacco da scartare, con la tua dedica." },
   { titolo: "Ci giureresti?", categoria: "Giochi", icona: "👁️",
     descrizione: "Guarda una scena una volta sola e rispondi come un testimone. Poi vedi la tua versione accanto a quella vera.",
     link: "https://nashira-lab.github.io/ci-giureresti/",
@@ -179,6 +194,9 @@ function disegna(){
   });
   vuoto.style.display = lista.length ? 'none' : 'block';
 }
+
+// Il pacco in cima si vede fino al 6 gennaio 2027, poi sparisce da solo. La scheda resta.
+document.getElementById('dono').hidden = new Date() >= new Date(2027, 0, 7);
 
 cerca.addEventListener('input', disegna);
 creaFiltri();
