@@ -1,0 +1,32 @@
+# Aggiorna la riga "Notizie IA" dello store.
+# Scrive solo nel ramo "notizie": il sito e la sua cronologia non vengono toccati.
+name: Notizie IA
+on:
+  schedule:
+    - cron: "23 4-20/2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [strumenti/notizie.py, .github/workflows/notizie.yml]
+permissions:
+  contents: write
+concurrency:
+  group: notizie
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir uscita && python3 strumenti/notizie.py uscita/notizie.json
+      - name: Pubblica l'elenco nel ramo notizie
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd uscita
+          git init -q -b notizie
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notizie.json
+          git commit -qm "Notizie IA aggiornate"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" notizie

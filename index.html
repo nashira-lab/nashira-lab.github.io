@@ -76,10 +76,30 @@
   .dono span span{display:block;margin-top:5px;color:#D9D5E6}
   .dono .invito{color:var(--stella);font-weight:600}
   .dono:focus-visible{outline:3px solid var(--stella);outline-offset:3px}
+  .notizie{display:flex;align-items:stretch;height:46px;background:#1F1B31;color:#fff;font-size:15px}
+  .notizie[hidden]{display:none}
+  .notizie strong{flex:none;display:flex;align-items:center;padding:0 14px;background:var(--stella);color:var(--notte);font:600 14px Sora,sans-serif}
+  .nastro{flex:1;min-width:0;overflow:hidden}
+  .giro{display:flex;width:max-content;height:100%;animation:scorri var(--durata,60s) linear infinite}
+  .giro ul{display:flex;margin:0;padding:0;list-style:none}
+  .giro a{display:flex;align-items:center;height:100%;padding:0 22px;white-space:nowrap;text-decoration:none}
+  .giro a:hover{text-decoration:underline;text-underline-offset:4px}
+  .giro small{margin-left:9px;font-size:13px;color:var(--stella)}
+  .notizie :focus-visible{outline:2px solid var(--stella);outline-offset:-4px}
+  .notizie.ferma .giro,.nastro:hover .giro,.nastro:focus-within .giro{animation-play-state:paused}
+  .notizie button{flex:none;width:46px;border:0;background:#3A3358;color:#fff;cursor:pointer;display:grid;place-items:center}
+  .notizie button svg{width:16px;height:16px;fill:currentColor}
+  @keyframes scorri{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.giro{animation:none}.giro ul+ul,.notizie button{display:none}.nastro{overflow-x:auto}}
   footer{text-align:center;color:var(--tenue);font-size:13px;padding:0 20px 34px}
 </style>
 </head>
 <body>
+<section class="notizie" id="notizie" aria-label="Ultime notizie sull'intelligenza artificiale">
+  <strong>Notizie IA</strong>
+  <div class="nastro"><div class="giro" id="giro"></div></div>
+  <button type="button" id="ferma" aria-label="Ferma lo scorrimento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+</section>
 <header>
   <div class="wrap">
     <div class="marchio">
@@ -201,6 +221,47 @@ document.getElementById('dono').hidden = new Date() >= new Date(2027, 0, 7);
 cerca.addEventListener('input', disegna);
 creaFiltri();
 disegna();
+
+// ===== RIGA NOTIZIE IA =====
+// L'elenco lo aggiorna GitHub (.github/workflows/notizie.yml) nel ramo "notizie".
+// Se non è raggiungibile si usa la copia notizie.json del sito; senza notizie recenti la riga sparisce.
+(async () => {
+  const riga = document.getElementById('notizie'), giro = document.getElementById('giro'), tasto = document.getElementById('ferma');
+  const FONTI = ['https://raw.githubusercontent.com/nashira-lab/nashira-lab.github.io/notizie/notizie.json', 'notizie.json'];
+  let voci = [];
+  for (const url of FONTI) {
+    try {
+      const r = await fetch(url, {signal: AbortSignal.timeout(5000)});
+      if (!r.ok) continue;
+      const d = await r.json();
+      voci = d.notizie.filter(n => typeof n.titolo === 'string' && n.titolo && /^https:\/\//.test(n.link) && Date.now() - Date.parse(n.data) < 7 * 864e5).slice(0, 12);
+      if (voci.length) break;
+    } catch (e) { /* si prova la fonte successiva */ }
+  }
+  if (!voci.length) { riga.hidden = true; return; }
+  const lista = copia => {
+    const ul = document.createElement('ul');
+    if (copia) ul.setAttribute('aria-hidden', 'true');
+    voci.forEach(n => {
+      const li = document.createElement('li'), a = document.createElement('a'), f = document.createElement('small');
+      a.href = n.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n.titolo;
+      if (copia) a.tabIndex = -1;
+      f.textContent = String(n.fonte || ''); a.append(f); li.append(a); ul.append(li);
+    });
+    return ul;
+  };
+  const prima = lista(false);
+  giro.append(prima);
+  // con poche notizie o schermi larghi si ripete l'elenco, così non restano vuoti
+  const volte = Math.max(1, Math.ceil(giro.parentElement.clientWidth / prima.offsetWidth));
+  for (let i = 1; i < volte * 2; i++) giro.append(lista(true));
+  giro.style.setProperty('--durata', Math.round(prima.offsetWidth * volte / 55) + 's');
+  tasto.onclick = () => {
+    const f = riga.classList.toggle('ferma');
+    tasto.setAttribute('aria-label', f ? 'Fai ripartire lo scorrimento' : 'Ferma lo scorrimento');
+    tasto.querySelector('path').setAttribute('d', f ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
+  };
+})();
 </script>
 </body>
 </html>
