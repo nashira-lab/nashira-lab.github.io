@@ -15,7 +15,6 @@
 @keyframes scorri{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.giro{animation:none}.giro ul+ul,.notizie button{display:none}.nastro{overflow-x:auto}}
 .dono{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:18px 20px;border-radius:20px;background:#2A2540;color:#fff;text-decoration:none}
-.dono[hidden]{display:none}
 .dono svg{width:84px;flex:none}
 .dono b{display:block;font-family:var(--titoli,inherit);font-weight:700;font-size:22px;line-height:1.2}
 .dono span span{display:block;margin-top:5px;color:#D9D5E6}

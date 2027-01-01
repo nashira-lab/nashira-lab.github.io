@@ -218,9 +218,8 @@ function mostra(id){
 /* ---- regalo ---- */
 let occupato=false;
 function pacco(d){
- const o=new Date(),feste=(o.getMonth()===11&&o.getDate()>=8)||(o.getMonth()===0&&o.getDate()<=6);
  $('regalo').classList.remove('aperto');occupato=false;
- $('rT').textContent=d?(d.per?'Per '+d.per:"C'è un regalo per te"):(feste?"Buone feste, c'è un regalo per te":"C'è un regalo per te");
+ $('rT').textContent=d&&d.per?'Per '+d.per:"C'è un regalo per te";
  $('dedica').hidden=true;$('dedica').textContent='';$('cauto').hidden=!d||anteprima;
  $('tira').textContent='Tira il filo';mostra('regalo');
 }

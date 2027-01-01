@@ -1,9 +1,6 @@
 'use strict';
 // File comune allo store e alla pagina guide.
 
-// Il pacco in cima si vede fino al 6 gennaio 2027, poi sparisce da solo. La scheda resta.
-{ const dono = document.getElementById('dono'); if (dono) dono.hidden = new Date() >= new Date(2027, 0, 7); }
-
 // ===== RIGA NOTIZIE IA =====
 // L'elenco lo aggiorna GitHub (.github/workflows/notizie.yml) nel ramo "notizie".
 // Se non è raggiungibile si usa la copia notizie.json del sito; senza notizie recenti la riga sparisce.
