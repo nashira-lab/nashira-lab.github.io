@@ -13,7 +13,7 @@
 <meta property="og:title" content="Licenza Chiara: il tuo anno di licenza, già programmato"><meta property="og:description" content="Calcola i giorni di licenza spettanti e le arretrate, distribuiscili nell'anno e porta via il piano in Excel o PDF. Gratuito, i dati restano sul tuo dispositivo.">
 <meta property="og:url" content="https://nashira-lab.github.io/licenza-chiara/"><meta property="og:image" content="https://nashira-lab.github.io/licenza-chiara/og-image.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nashira-lab.github.io/licenza-chiara/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icona-192.png"><link rel="apple-touch-icon" href="icona-180.png">
-<!-- Licenza Chiara 1.0 · 02/01/2027: prima versione -->
+<!-- Licenza Chiara 1.1 · 02/01/2027: semaforo, contatore e scelta a mano -->
 <style>
 :root{color-scheme:light;--bg:#F7F4EE;--card:#fff;--ink:#17212e;--mut:#556273;--line:#d3dae2;--acc:#2A2540;--acc2:#e3eaf3;
 --lo:#4f46a0;--fs:#1f7f63;--a1:#b86f00;--a2:#b23a48;--err:#a32634;--errb:#fbeaec;--avv:#8a5700;--avvb:#fdf3dd;--ok:#1b6b4c;--okb:#e6f4ed}
@@ -66,6 +66,12 @@ footer{text-align:right;font-size:11px;color:var(--mut);padding:0 20px 14px}
 .ar1{grid-template-columns:82px 66px 1fr 36px}}
 [hidden]{display:none!important}#lock{position:fixed;inset:0;background:var(--acc);display:grid;place-items:center;padding:20px;z-index:8;overflow:auto}#lock form{background:#fff;border-radius:12px;padding:24px;width:min(380px,100%);display:grid;gap:4px}#lock h2{font-size:20px;margin:0 0 4px}#lock button{margin-top:6px}#lE{color:var(--err);font-size:14px;margin:6px 0 2px;min-height:20px}.bloc{overflow:hidden}
 #sqT td,#sqT th{padding:5px 6px}#sqT .name{position:sticky;left:0;background:#fff;white-space:nowrap}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}#msg{bottom:calc(86px + env(safe-area-inset-bottom))}#som{scroll-margin-top:12px}
+#sema{position:fixed;left:0;right:0;bottom:0;z-index:6;border:0;border-top:4px solid #9aa5b1;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0002}#sema b,#semaN{display:block;line-height:1.25}#sema b{font-size:17px}#semaN{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.luci{display:flex;gap:5px;background:#17212e;border-radius:20px;padding:6px 8px}.luci i{width:17px;height:17px;border-radius:50%;background:#46505d}
+#sema.rosso{border-color:#c62f3e}.rosso .luci i:nth-child(1){background:#ff4b5c;box-shadow:0 0 8px #ff4b5c}#sema.giallo{border-color:#e0a100}.giallo .luci i:nth-child(2){background:#ffc928;box-shadow:0 0 8px #ffc928}#sema.verde{border-color:#1f8a5f}.verde .luci i:nth-child(3){background:#35d68f;box-shadow:0 0 8px #35d68f}
+.cont{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.cont div{background:#f3f5f8;border-radius:8px;padding:10px 6px;text-align:center;font-size:13.5px;color:var(--mut)}.cont b{display:block;font-size:30px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.cont .rosso{background:var(--errb);color:var(--err)}.cont .rosso b{color:var(--err)}.cont .giallo{background:var(--avvb);color:var(--avv)}.cont .giallo b{color:var(--avv)}.cont .verde{background:var(--okb);color:var(--ok)}.cont .verde b{color:var(--ok)}
+.voce{margin-top:12px}.voce>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:15px}.voce span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}.voce b{white-space:nowrap}.voce small{color:var(--mut);font-size:13px}.barra{height:8px;background:#e6eaef;border-radius:4px;overflow:hidden;margin:5px 0 3px}.barra i{display:block;height:100%}
 dialog{border:0;border-radius:12px;padding:20px;max-width:min(360px,90vw);color:var(--ink);box-shadow:0 12px 40px #0005}dialog::backdrop{background:#0b1726aa}dialog p{margin:0 0 16px}dialog form{display:flex;gap:10px;justify-content:flex-end}
 @media(max-width:960px){button,input,select{min-height:44px}.seg button,.pre button,button.lnk{min-height:44px}}
 @media(max-width:560px){.gr button,.gr span{min-height:44px}}
@@ -94,20 +100,22 @@ footer{background:#2A2540;color:#F1EEE6;text-align:center;font-size:14px;padding
   <section class="card"><h2>Licenze arretrate</h2><div id="arr"></div><button id="bArr">Aggiungi arretrata</button>
     <p class="hint">Scadono 18 mesi dopo l'anno di spettanza. Vengono consumate per prime quelle che scadono prima.</p></section>
   <section class="card"><h2>Quando andare in licenza</h2>
+    <div class="seg" id="chiSceglie" role="group" aria-label="Chi sceglie i periodi" style="margin-bottom:12px"><button data-modo="auto">Proponi tu</button><button data-modo="mano">Scelgo io</button></div>
+    <p class="hint" id="manoP" hidden style="margin:0">Scegli i giorni nel calendario, uno alla volta o con «Applica al periodo». Il semaforo in basso ti dice quanti ne restano. Con «Proponi tu» il programma completa i giorni mancanti.</p><div id="autoP">
     <div class="g2" id="fPref" style="margin-bottom:12px"></div>
     <div class="pre"><button data-pre="u">Tutto l'anno</button><button data-pre="e">Più d'estate</button><button data-pre="n">Estate e Natale</button><button data-pre="i">Più in inverno</button></div>
     <div class="mr" style="font-size:12px;color:var(--mut)"><span>Mese</span><span>Quanta licenza</span><span>Giorni esatti</span><span class="num">Esito</span></div>
-    <div id="mesi"></div></section>
+    <div id="mesi"></div></div></section>
 </div>
 <div id="dx">
-  <section class="card" id="som" aria-live="polite"></section>
+  <section class="card" id="som"></section>
   <section class="card"><h2>Calendario <span id="annoT"></span></h2>
     <div class="tools"><div><label style="margin-bottom:3px">Toccando un giorno</label><div class="seg" id="modo"><button data-m="fix">Fisso licenza</button><button data-m="ev">Lo evito</button><button data-m="lib">Lo libero</button></div></div>
       <label id="lTipo">Conta come<select id="tipo"></select></label></div>
     <div class="tools"><label>Dal<input type="date" max="2099-12-31" id="rDal"></label><label>Al<input type="date" max="2099-12-31" id="rAl"></label><button id="bRange">Applica al periodo</button></div>
     <div class="cal" id="cal"></div><div class="leg" id="leg"></div></section>
   <section class="card"><h2>Periodi programmati</h2><div class="tw" id="per"></div>
-    <div class="tools" style="margin:12px 0 0"><button id="bRic">Ricalcola i periodi non fissati</button><button id="bAzz" class="lnk">Togli giorni fissati ed evitati</button></div></section>
+    <div class="tools" style="margin:12px 0 0"><button id="bFix">Fissa tutti</button><button id="bRic">Ricalcola i periodi non fissati</button><button id="bAzz" class="lnk">Togli giorni fissati ed evitati</button></div></section>
   <section class="card"><h2>Controlli</h2><div id="ctrl"></div>
     <details><summary>Regole applicate</summary><ul class="reg" id="reg"></ul></details></section>
   <section class="card"><h2>Esporta</h2><div class="exp"><button class="pri" id="bX">Excel</button><button class="pri" id="bP">PDF</button></div>
@@ -117,6 +125,7 @@ footer{background:#2A2540;color:#F1EEE6;text-align:center;font-size:14px;padding
 </div>
 </main>
 <footer><b>Nashira Studio</b><span>di Marco Perini</span><span class="motto">TRE STELLE</span><span>I tuoi dati restano su questo dispositivo: non vengono inviati a nessuno.</span></footer>
+<button id="sema" type="button"><span class="luci" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="semaT" role="status"></b><span id="semaN"></span></span></button>
 <div id="msg" role="status"></div>
 <div id="lock" hidden><form id="lF"><h2 id="lT"></h2><p id="lD" class="hint" style="margin:0 0 14px"></p><input type="text" name="username" autocomplete="username" value="licenze" hidden>
 <label>Password<input type="password" id="pw1" required></label><label id="l2" style="margin-top:10px">Ripeti la password<input type="password" id="pw2"></label><p id="lE" role="alert"></p>
@@ -148,7 +157,7 @@ function festivi(y,patrono){
 
 const nuovo=anno=>({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),anno,grado:'',nome:'',reparto:'',arr:'',sett:6,patrono:'',
   prec:0,escl:0,cess:'',ass:0,trData:'',trSett:5,manLO:'',manFS:'',rinvio:0,arretrate:[],pesi:Array(12).fill(2),esatti:Array(12).fill(''),
-  stile:'settimane',dal:'',fix:{},avoid:{},auto:[]});
+  stile:'settimane',modo:'auto',dal:'',fix:{},avoid:{},auto:[]});
 
 const MIS={6:[30,32,37,45],5:[26,28,32,39]};
 const FASCE=['fino a 3 anni','da 3 a 15 anni','da 15 a 25 anni','oltre 25 anni'];
@@ -269,6 +278,7 @@ function scadenzeCritiche(p,C,S){ // voci che scadono nell'anno: servono abbasta
   return r}
 
 function pianifica(p,oggi,mantieni){
+  if(p.modo==='mano'){p.auto=[];return leggi(p)} // periodi scelti a mano: nessuna proposta
   const C=contesto(p),min=limiteDal(p,C,oggi),fx=fissi(p,C);
   const corrente=oggi>=C.g1&&oggi<=C.g2;
   // periodi automatici già trascorsi = fruiti: diventano fissi
@@ -276,7 +286,7 @@ function pianifica(p,oggi,mantieni){
   const R=Math.max(0,C.T-fx.length);
   const giro=(stadi)=>{
     const S=new Set(fx),out=new Set();let n=R;
-    for(let m=0;m<12;m++)if(p.esatti[m]!==''){let q=Math.min(n,Math.max(0,num(p.esatti[m])-[...S].filter(d=>P(d).m===m).length));n-=q-distribuisci(p,C,S,out,q,min,C.fine,m)}
+    if(p.modo!=='mano')for(let m=0;m<12;m++)if(p.esatti[m]!==''){let q=Math.min(n,Math.max(0,num(p.esatti[m])-[...S].filter(d=>P(d).m===m).length));n-=q-distribuisci(p,C,S,out,q,min,C.fine,m)}
     for(const dl of stadi){const x=scadenzeCritiche(p,C,S).find(z=>z.dl===dl);if(x&&x.manca>0){const q=Math.min(n,x.manca);n-=q-distribuisci(p,C,S,out,q,min,Math.min(dl,C.fine))}}
     n=distribuisci(p,C,S,out,n,min,C.fine);
     return{S,out}};
@@ -310,6 +320,14 @@ function leggi(p,C,oggi){
   const voci=C.B.map(b=>({...b,prog:b.gg-A.res.get(b.k),non:A.res.get(b.k)}));
   return{C,S,ass:A.ass,scoperti:A.scoperti,per,mesi,voci,prog:S.size,ctrl:controlli(p,C,voci,A,S,mesi,per)}}
 
+/* semaforo: verde tutto programmato, giallo mancano giorni, rosso superati */
+function semaforo(p,r){
+  const ecc=r.scoperti.length,ok=r.prog-ecc,manca=Math.max(0,r.C.T-ok),fx=Array(12).fill(0);let chiesti=0;
+  if(p.modo!=='mano'){for(const d of fissi(p,r.C))fx[P(d).m]++;for(let m=0;m<12;m++)chiesti+=p.esatti[m]===''?fx[m]:Math.max(num(p.esatti[m]),fx[m])}
+  const troppi=Math.max(0,chiesti-r.C.T-ecc);
+  const col=!r.C.T&&!r.prog?'':ecc||troppi?'rosso':manca?'giallo':'verde';
+  const t=!col?'Inserisci i dati per iniziare':ecc?(manca?g_(ecc)+(ecc===1?' non coperto':' non coperti')+', '+manca+' da programmare':'Hai superato di '+g_(ecc)):troppi?'Nei mesi hai chiesto '+g_(troppi)+' di troppo':manca?(manca===1?'Ti resta 1 giorno da programmare':'Ti restano '+manca+' giorni da programmare'):'Tutto programmato, restano 0 giorni';
+  return{col,t,ecc,manca,ok}}
 const g_=n=>n===1?'1 giorno':n+' giorni';
 function controlli(p,C,voci,A,S,mesi,per){
   const r=[],add=(l,t,rif)=>r.push({l,t,rif});
@@ -319,13 +337,13 @@ function controlli(p,C,voci,A,S,mesi,per){
   for(const v of voci){
     if(v.scaduta){add('err',v.corto+': '+g_(v.tot)+' con termine scaduto il '+it(v.scad)+'. Non programmabili.','D.P.R. 39/2018, art. 26');continue}
     const entro=v.scad<=C.g2;
-    if(v.non>0)add(entro||v.tipo==='LO'?'err':'avv',v.nome+': '+g_(v.non)+' senza collocazione'+(entro?', con scadenza '+it(v.scad):'')+'. Libera qualche mese o riduci i periodi da evitare.',v.tipo==='FS'?'L. 937/1977':v.tipo==='LO'?'D.P.R. 395/1995, art. 47':'D.P.R. 39/2018, art. 26');
+    if(v.non>0)add(p.modo!=='mano'&&(entro||v.tipo==='LO')?'err':'avv',v.nome+': '+g_(v.non)+(p.modo==='mano'?' ancora da programmare':' senza collocazione')+(entro?', con scadenza '+it(v.scad):'')+(p.modo==='mano'?'.':'. Libera qualche mese o riduci i periodi da evitare.'),v.tipo==='FS'?'L. 937/1977':v.tipo==='LO'?'D.P.R. 395/1995, art. 47':'D.P.R. 39/2018, art. 26');
     else if(v.gg)add('ok',v.nome+': '+g_(v.gg)+' programmati'+(v.tipo==='A'?' entro il '+it(Math.min(v.scad,C.g2)):" nell'anno")+'.',v.tipo==='FS'?'L. 937/1977':v.tipo==='LO'?'D.P.R. 395/1995, art. 47':'D.P.R. 39/2018, art. 26');
     if(v.tipo==='A'&&v.tot>v.gg)add(entro?'err':'avv',v.corto+': '+g_(v.tot-v.gg)+' '+(v.tot-v.gg===1?'lasciato':'lasciati')+' fuori dal '+C.Y+(entro?'. Si perdono dopo il ':'. Da fruire entro il ')+it(v.scad)+'.','D.P.R. 39/2018, art. 26');
     if(v.tipo==='LO'&&v.tot>v.gg)add('avv',g_(v.tot-v.gg)+' del '+C.Y+" rinviati oltre l'anno: servono indifferibili esigenze di servizio o motivate necessità personali. Termine "+it(v.scad)+'.','D.P.R. 39/2018, art. 26');
   }
   if(A.scoperti.length)add('err',g_(A.scoperti.length)+' oltre quelli disponibili o assegnati a una voce esaurita o scaduta: '+A.scoperti.slice(0,4).map(it).join(', ')+(A.scoperti.length>4?'…':'')+'.','D.P.R. 395/1995, art. 47');
-  for(let m=0;m<12;m++)if(p.esatti[m]!==''&&num(p.esatti[m])!==mesi[m])add('avv',MESI[m]+': chiesti '+g_(num(p.esatti[m]))+', collocati '+mesi[m]+'.','');
+  if(p.modo!=='mano')for(let m=0;m<12;m++)if(p.esatti[m]!==''&&num(p.esatti[m])!==mesi[m])add('avv',MESI[m]+': chiesti '+g_(num(p.esatti[m]))+', collocati '+mesi[m]+'.','');
   const ev=[...S].filter(d=>p.avoid[iso(d)]);if(ev.length)add('avv',g_(ev.length)+' fissati da te dentro un periodo da evitare.','');
   if(C.sp.arrot&&!C.sp.man)add('avv','Calcolo a dodicesimi con decimali, arrotondato al giorno intero più vicino. Il criterio può variare: verifica o correggi a mano.','D.P.R. 395/1995, art. 47');
   return r}
@@ -456,7 +474,7 @@ function crea(){const p=nuovo(annoIniziale()),o=oggiN();if(P(o).y===p.anno)p.dal
 function pulisci(x){ // normalizza una scheda letta da file o memoria
   const b=nuovo(annoIniziale()),p={...b};for(const k in b)if(x[k]!==undefined&&typeof x[k]===typeof b[k]&&Array.isArray(x[k])===Array.isArray(b[k]))p[k]=x[k];
   for(const k of['manLO','manFS'])if(x[k]!=null)p[k]=String(x[k]);
-  p.anno=num(p.anno)>=2000&&num(p.anno)<2100?num(p.anno):b.anno;p.sett=p.sett==5?5:6;p.trSett=p.trSett==5?5:6;if(!['lunghi','settimane','brevi'].includes(p.stile))p.stile='settimane';
+  p.anno=num(p.anno)>=2000&&num(p.anno)<2100?num(p.anno):b.anno;p.sett=p.sett==5?5:6;p.trSett=p.trSett==5?5:6;p.modo=p.modo==='mano'?'mano':'auto';if(!['lunghi','settimane','brevi'].includes(p.stile))p.stile='settimane';
   p.pesi=b.pesi.map((_,i)=>[0,1.1,2,3].includes(p.pesi[i])?p.pesi[i]:2);p.esatti=b.esatti.map((_,i)=>p.esatti[i]===''||p.esatti[i]==null?'':String(num(p.esatti[i])));
   p.arretrate=p.arretrate.filter(a=>a&&typeof a==='object').map((a,i)=>({id:String(a.id||i).replace(/\W/g,''),anno:num(a.anno),gg:num(a.gg),motivo:['servizio','personale','estero'].includes(a.motivo)?a.motivo:'servizio',rientro:String(a.rientro||''),usa:a.usa===''||a.usa==null?'':num(a.usa)}));
   p.auto=p.auto.filter(s=>da(s)!=null);for(const k of['fix','avoid'])for(const d in p[k])if(da(d)==null)delete p[k][d];
@@ -530,14 +548,16 @@ function regole(p,C){const s=C.sp,r=[];
 function mostra(){const p=cur(),r=R,C=r.C,s=C.sp;salva();
   $('#annoT').textContent=C.Y;
   $('#spett').innerHTML=s.ok?`<p style="margin:14px 0 0"><b>${s.LO} giorni di licenza ordinaria</b> e <b>${s.FS} di festività soppresse</b>.<br><span class="hint">${s.man?'Valori corretti a mano.':esc(descr(p,C))+'.'}${!s.man&&s.mesi<12?` Calcolo esatto: ${s.esLO.toFixed(2).replace('.',',')} e ${s.esFS.toFixed(2).replace('.',',')}.`:''}</span></p>`:'<p class="hint">Inserisci la data di inizio servizio per calcolare i giorni spettanti.</p>';
-  const res=C.T-r.prog+r.scoperti.length;
-  $('#som').innerHTML=C.T?`<div class="som"><span><span class="big">${r.prog}</span> giorni programmati su ${C.T}</span>${res>0?`<span style="color:var(--err)">${res} da collocare</span>`:''}<span style="color:var(--mut)">${r.per.length===1?'1 periodo':r.per.length+' periodi'}</span></div><div class="voci">${r.voci.filter(v=>!v.scaduta).map(v=>`<span><i class="c-${v.cl}"></i>${esc(v.nome)}: <b>${v.prog}</b> di ${v.gg}</span>`).join('')}</div>`:'<b>Nessun giorno da programmare.</b> Inserisci la data di inizio servizio o una licenza arretrata: il piano si compila da solo.';
+  const sm=semaforo(p,r);
+  $('#sema').className=sm.col;$('#semaT').textContent=sm.t;$('#semaN').textContent=C.T||r.prog?`Programmati ${r.prog} su ${C.T}`:'';
+  $('#som').innerHTML=C.B.length||r.prog?`<h2>Contatore</h2><div class="cont"><div><b>${C.T}</b>da programmare</div><div><b>${r.prog}</b>programmati</div><div class="${sm.col}"><b>${sm.ecc?'+'+sm.ecc:sm.manca}</b>${sm.ecc?'di troppo':'restano'}</div></div>${r.voci.filter(v=>!v.scaduta).map(v=>`<div class="voce"><div><span><i class="c-${v.cl}"></i>${esc(v.nome)}</span><b>${v.non?(v.non===1?'resta 1':'restano '+v.non):'completa'}</b></div><div class="barra"><i class="c-${v.cl}" style="width:${v.gg?100*v.prog/v.gg:100}%"></i></div><small>${v.prog} di ${v.gg}, entro il ${it(v.tipo==='LO'?C.g2:v.scad)}${v.tot>v.gg?', '+(v.tot-v.gg)+' rinviati':''}</small></div>`).join('')}`:'<b>Nessun giorno da programmare.</b> Inserisci la data di inizio servizio o una licenza arretrata.';
+  const mano=p.modo==='mano';document.querySelectorAll('#chiSceglie button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.modo==='mano')===mano));$('#autoP').hidden=mano;$('#manoP').hidden=!mano;$('#bRic').hidden=mano;$('#bFix').hidden=mano||!p.auto.length;
   const tp=$('#tipo'),tv=tp.value;tp.innerHTML='<option value="auto">Automatico</option>'+C.B.filter(b=>b.gg).map(b=>`<option value="${b.k}">${esc(b.corto)}</option>`).join('');tp.value=[...tp.options].some(o=>o.value===tv)?tv:'auto';
   document.querySelectorAll('#modo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));$('#lTipo').style.visibility=mode==='fix'?'visible':'hidden';
   $('#cal').innerHTML=calHTML(p,r);$('#leg').innerHTML=legHTML(C);
   document.querySelectorAll('#mesi .mr').forEach((e,i)=>e.querySelector('b').textContent=r.mesi[i]||'–');
   document.querySelectorAll('#arr .arr').forEach((e,i)=>{const a=p.arretrate[i],q=scadArr(a);e.querySelector('[data-s]').textContent=q==null?'Indica la data di rientro':(q<C.g1?'Scaduta il ':'Scade il ')+it(q)});
-  $('#per').innerHTML=r.per.length?`<table><thead><tr><th>Dal</th><th>Al</th><th class="num">Giorni</th><th>Assenza complessiva</th><th>Licenza utilizzata</th><th>Domanda</th><th></th></tr></thead><tbody>${r.per.map((x,i)=>`<tr data-i="${i}"><td><input type="date" max="2099-12-31" value="${iso(x.a)}" data-prec="${iso(x.a)}" aria-label="Sposta l'inizio del periodo ${i+1}"></td><td>${it(x.b)}</td><td class="num"><b>${x.n}</b></td><td>${it(x.x)} – ${it(x.y)}<br><span style="color:var(--mut);font-size:13px">${g_(x.cal)} di calendario</span></td><td>${x.q.map(q=>`<span class="chip ${q.b?'c-'+q.b.cl:'c-no'}">${q.b?esc(q.b.corto):'Senza copertura'}: ${q.n}</span>`).join('')}</td><td>${it(x.entro)}</td><td style="white-space:nowrap"><button class="lnk" data-az="${x.fisso?'lib':'fix'}">${x.fisso?'Sblocca':'Fissa'}</button></td></tr>`).join('')}</tbody></table><p class="hint">Cambia la data «Dal» per spostare un periodo: resta fissato lì. «Domanda»: 30 giorni prima dell'inizio. La domenica precedente spetta solo se il riposo settimanale non è già stato fruito in altro giorno.</p>`:'<p class="hint" style="margin:0">Ancora nessun periodo.</p>';
+  $('#per').innerHTML=r.per.length?`<table><thead><tr><th>Dal</th><th>Al</th><th class="num">Giorni</th><th>Assenza complessiva</th><th>Licenza utilizzata</th><th>Domanda</th><th></th></tr></thead><tbody>${r.per.map((x,i)=>`<tr data-i="${i}"><td><input type="date" max="2099-12-31" value="${iso(x.a)}" data-prec="${iso(x.a)}" aria-label="Sposta l'inizio del periodo ${i+1}"></td><td>${it(x.b)}</td><td class="num"><b>${x.n}</b></td><td>${it(x.x)} – ${it(x.y)}<br><span style="color:var(--mut);font-size:13px">${g_(x.cal)} di calendario</span></td><td>${x.q.map(q=>`<span class="chip ${q.b?'c-'+q.b.cl:'c-no'}">${q.b?esc(q.b.corto):'Senza copertura'}: ${q.n}</span>`).join('')}</td><td>${it(x.entro)}</td><td style="white-space:nowrap"><button class="lnk" data-az="${x.fisso?'lib':'fix'}">${x.fisso?(p.modo==='mano'?'Togli':'Sblocca'):'Fissa'}</button></td></tr>`).join('')}</tbody></table><p class="hint">Cambia la data «Dal» per spostare un periodo: resta fissato lì. «Domanda»: 30 giorni prima dell'inizio. La domenica precedente spetta solo se il riposo settimanale non è già stato fruito in altro giorno.</p>`:'<p class="hint" style="margin:0">Ancora nessun periodo.</p>';
   $('#ctrl').innerHTML=r.ctrl.map(c=>`<div class="ck ${c.l}"><span>${esc(c.t)}</span><small>${esc(c.rif)}</small></div>`).join('');
   $('#reg').innerHTML=regole(p,C).map(x=>`<li>${esc(x)}</li>`).join('')}
 
@@ -573,8 +593,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(b.dataset.d){const d=da(b.dataset.d),s=b.dataset.d;let m=mode;if((m==='fix'&&p.fix[s]===$('#tipo').value)||(m==='ev'&&p.avoid[s]))m='lib';if(segna(p,d,m,$('#tipo').value)){calcola(true);const n=document.querySelector(`[data-d="${s}"]`);n&&n.focus({preventScroll:true})}return}
   if(b.dataset.m&&b.closest('#modo')){mode=b.dataset.m;return mostra()}
   if(b.dataset.p){const r=b.closest('.mr'),i=+r.dataset.m;p.pesi[i]=+b.dataset.p;p.esatti[i]='';r.querySelector('input').value='';r.querySelector('.seg').classList.remove('off');r.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));return calcola()}
+  if(b.dataset.modo){if(b.dataset.modo===p.modo)return;const tolti=b.dataset.modo==='mano'&&p.auto.length;p.modo=b.dataset.modo;calcola();msg(p.modo==='mano'?(tolti?'Ho tolto i periodi proposti. Restano solo quelli fissati da te.':'Ora scegli tu i giorni sul calendario.'):'Ho completato i giorni che mancavano.');return}
+  if(id==='sema'){$('#som').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+  if(id==='bFix'){p.auto.forEach(s=>{p.fix[s]=p.fix[s]||'auto'});p.auto=[];R=leggi(p);mostra();msg('Tutti i periodi sono fissati: ora puoi toglierne o aggiungerne.');return}
   if(b.dataset.pre){p.pesi=[...PRE[b.dataset.pre]];p.esatti=Array(12).fill('');disMesi(p);return calcola()}
-  if(b.dataset.az){const x=R.per[b.closest('tr').dataset.i];x.g.forEach(d=>{const s=iso(d);if(b.dataset.az==='fix'){p.fix[s]=p.fix[s]||'auto';p.auto=p.auto.filter(z=>z!==s)}else{delete p.fix[s];p.auto.push(s)}});R=leggi(p);return mostra()}
+  if(b.dataset.az){const x=R.per[b.closest('tr').dataset.i];x.g.forEach(d=>{const s=iso(d);if(b.dataset.az==='fix'){p.fix[s]=p.fix[s]||'auto';p.auto=p.auto.filter(z=>z!==s)}else{delete p.fix[s];if(p.modo!=='mano')p.auto.push(s)}});R=leggi(p);return mostra()}
   if(b.hasAttribute('data-x')){p.arretrate.splice(b.closest('.arr').dataset.i,1);disArr(p);return calcola()}
   switch(id){
     case'bArr':{const u=p.arretrate.map(a=>a.anno);let y=p.anno-1;while(u.includes(y))y--;p.arretrate.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),anno:y,gg:0,motivo:'servizio',rientro:'',usa:''});disArr(p);mostra();const i=$('#arr').lastElementChild.querySelector('[data-a=gg]');i.focus();return}
